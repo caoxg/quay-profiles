@@ -21,7 +21,7 @@ systems/duck-os.yaml      Duck OS (Luwu Dynamics' image for XGO-Duck)
 
 ```yaml
 schema: 3              # the layout version; a Quay that reads an older schema keeps its own copy
-updated: "2026-11-17"  # bump on every change: Quay takes the copy with the later date
+updated: "2026-11-27"  # bump on every change: Quay takes the copy with the later date
 apps:                  # the versions of one profile oldest first
   - apps/xgoduck/5f1954a.yaml
   - apps/xgoduck/5f511b9.yaml

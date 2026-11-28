@@ -5,12 +5,13 @@
 # (`from`), listed oldest first. Schema 3: an app profile can name files Quay does not upload
 # (`exclude`). Quay reads the schemas up to its own (0.2.3: 2, 0.2.4: 3) and otherwise keeps its copy.
 schema: 3
-updated: "2026-11-17"
+updated: "2026-11-27"
 apps:
   - apps/xgoduck/5f1954a.yaml
   - apps/xgoduck/8cdbbd8.yaml
   - apps/xgoduck/8837d5a.yaml
   - apps/xgoduck/5f511b9.yaml
   - apps/xgoduck/0ba5cdc.yaml
+  - apps/xgoduck/197b3ea.yaml
 systems:
   - systems/duck-os.yaml

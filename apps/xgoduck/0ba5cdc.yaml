@@ -67,11 +67,13 @@ system:
     执行前所有 App 都要停止，而且 Quay 要通过 Wi‑Fi 连板子：插着摄像头、麦克风或喇叭时，USB-C 口会切到主机模式，
     USB（adb）连接会断，所以经 USB 连接时设置会拒绝执行。更新改了辅助文件后要重新执行，检查会提示。
     撤销会删掉这些服务、驾驶舱站点和 2 Mbps 设置；Debian 软件包和默认 App 设置保留。
-  # The helper files and units install-ai-support.sh puts in place, for this app folder (the units name it).
+  # The helper files and units install-ai-support.sh puts in place, for this app folder (the units name it),
+  # and the fixed 2 Mbaud line this commit's router-2m.sh writes. From 197b3ea on, the runtime's own Router
+  # negotiates from 115200 instead, which this firmware cannot: going back must run this router-2m.sh again.
   # Every line must be a whole command: Quay joins the lines with " ; ".
   check: |
     root=$(pwd -P)
-    grep -qs 2000000 /etc/systemd/system/arduino-router.service.d/90-xgoduck-baud.conf || exit 1
+    grep -qsF -- '--serial-baudrate 2000000 ' /etc/systemd/system/arduino-router.service.d/90-xgoduck-baud.conf || exit 1
     grep -qsF -- "--app-root \"$root\"" /etc/systemd/system/xgoduck-ai-hardware.service || exit 1
     systemctl is-enabled --quiet xgoduck-ai-hardware.service || exit 1
     systemctl is-enabled --quiet xgoduck-ai-usb-startup.service || exit 1

@@ -42,7 +42,10 @@ system:
   description_zh: >-
     把 Linux 和 MCU 之间的路由串口提速到 2 Mbps（运行时自带的 tools/router-2m.sh）。
     这是全板设置：其他按默认 115200 波特率工作的 App 在撤销前都会失灵。
-  check: grep -qs 2000000 /etc/systemd/system/arduino-router.service.d/90-xgoduck-baud.conf
+  # The fixed 2 Mbaud line this commit's router-2m.sh writes. From 197b3ea on, the runtime's own Router
+  # starts at 115200 and negotiates up to 2 Mbaud, which this firmware cannot: going back to this
+  # version must run this router-2m.sh again.
+  check: grep -qsF -- '--serial-baudrate 2000000 ' /etc/systemd/system/arduino-router.service.d/90-xgoduck-baud.conf
   apply: bash tools/router-2m.sh
   revert: |
     rm -f /etc/systemd/system/arduino-router.service.d/90-xgoduck-baud.conf
